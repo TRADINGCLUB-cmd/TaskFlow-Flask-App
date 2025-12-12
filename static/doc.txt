@@ -1,0 +1,207 @@
+TaskFlow – Documentation
+
+A Lightweight Flask-based Task Management Application
+
+1. Overview
+
+TaskFlow is a lightweight task management web application built using the Flask microframework. It allows users to create, view, update, and delete tasks. Each task contains a title, description, and timestamp. The application supports Pakistan Standard Time (Asia/Karachi) for accurate local timestamps.
+
+2. Features
+Core Functionality
+
+Add new tasks
+
+View all tasks in descending order of creation time
+
+Update existing tasks
+
+Delete tasks
+
+Flash notifications for add/update/delete operations
+
+Technical Features
+
+Flask backend
+
+SQLAlchemy ORM
+
+SQLite (local development)
+
+Pakistan timezone using pytz
+
+Jinja2 templating
+
+Bootstrap UI
+
+3. Project Structure
+TaskFlow/
+│ app.py
+│ requirements.txt
+│ taskflow.db (auto-created)
+│
+└── templates/
+      index.html
+      update.html
+
+4. Installation Guide
+Prerequisites
+
+Python 3.10+
+
+pip package manager
+
+Git (optional)
+
+Install dependencies
+pip install -r requirements.txt
+
+File: requirements.txt
+Flask
+Flask_SQLAlchemy
+pytz
+gunicorn
+
+5. Application Architecture
+Technologies Used
+Layer	Technology
+Backend Framework	Flask
+ORM	SQLAlchemy
+Database	SQLite (dev)
+Template Engine	Jinja2
+Styling	Bootstrap
+Production Server	Gunicorn (for deployment)
+6. Code Explanation (app.py)
+Key Components
+6.1 Flask Setup
+app = Flask(__name__)
+app.config['SQLALCHEMY_DATABASE_URI'] = "sqlite:///taskflow.db"
+
+
+Creates Flask app and sets database configuration.
+
+6.2 Database Model
+class Task(db.Model):
+    sno = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(200), nullable=False)
+    desc = db.Column(db.String(500), nullable=False)
+    date_created = db.Column(db.DateTime, default=lambda: datetime.now(pk_tz))
+
+
+Each Task has:
+
+Serial Number
+
+Title
+
+Description
+
+Date Created (Asia/Karachi time)
+
+6.3 Routes
+Index Route (/)
+
+Handles GET: display tasks
+
+Handles POST: add new task
+
+Update Route (/update/<sno>)
+
+Fetch specific task
+
+Update title or description
+
+Delete Route (/delete/<sno>)
+
+Remove task from database
+
+7. Templates
+7.1 index.html
+
+Functions:
+
+Task form
+
+Tasks table
+
+Timestamp formatting using custom filter
+
+{{ task.date_created|fmt }}
+
+7.2 update.html
+
+Designed to allow editing of existing tasks.
+
+8. Timezone Handling
+
+The app uses:
+
+pk_tz = pytz.timezone('Asia/Karachi')
+
+
+Every task is saved using local PKT.
+
+9. Deployment Preparation
+Required files:
+
+app.py
+
+requirements.txt
+
+templates/ folder
+
+Optional: render.yaml
+
+Gunicorn Start Command
+
+Used for production hosting:
+
+gunicorn app:app
+
+Deployment Options
+
+Render (recommended)
+
+Railway
+
+PythonAnywhere
+
+Docker + Nginx (advanced)
+
+VPS Hosting
+
+10. Known Limitations
+
+SQLite is not suitable for multi-user production.
+Recommended upgrade: PostgreSQL.
+
+No authentication system yet.
+
+No pagination.
+
+If you want, I can extend this app with:
+
+Login system
+
+User accounts
+
+Admin panel
+
+API endpoints
+
+Mobile UI version
+
+11. Future Enhancements (Optional)
+
+User authentication (Flask-Login)
+
+Convert SQLite to PostgreSQL
+
+Add task categories
+
+Add status fields (pending, completed)
+
+Add API layer for mobile apps
+
+12. Summary
+
+TaskFlow is a stable, minimal, and easy-to-deploy task management application built with Flask. It demonstrates clean architecture, timezone correctness, and readable code structure.

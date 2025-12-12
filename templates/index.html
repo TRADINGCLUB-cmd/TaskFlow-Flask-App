@@ -1,0 +1,71 @@
+{% extends 'base.html' %} {% block title %} Task List{% endblock title %} {%
+block body %}
+
+<div class="container my-4">
+  <h2>Add a Task</h2>
+  <form action="{{ url_for('index') }}" method="POST">
+    <div class="mb-3">
+      <label for="title" class="form-label">Task Title</label>
+      <input
+        type="text"
+        class="form-control"
+        name="title"
+        id="title"
+        aria-describedby="emailHelp"
+      />
+    </div>
+    <div class="mb-3">
+      <label for="desc" class="form-label">Task Description</label>
+      <input type="text" class="form-control" name="desc" id="desc" />
+    </div>
+
+    <button type="submit" class="btn btn-dark">Add Task</button>
+  </form>
+</div>
+<div class="container my-4">
+  <h2>Your Active Tasks</h2>
+
+  {% if allTasks|length == 0 %}
+
+  <div class="alert alert-light" role="alert">
+    No tasks found. Add your first task now!
+  </div>
+  {% else %}
+  <table class="table text-white"> 
+    <thead>
+      <tr>
+        <th scope="col">SNo</th>
+        <th scope="col">Title</th>
+        <th scope="col">Description</th>
+        <th scope="col">Time Created</th>
+        <th scope="col">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for task in allTasks %}
+      <tr>
+        <th scope="row">{{ task.sno}}</th>
+        <td>{{task.title}}</td>
+        <td>{{task.desc}}</td>
+        <td>{{task.date_created|fmt}}</td>
+        <td>
+          <a
+            href="{{ url_for('update', sno=task.sno) }}"
+            class="btn btn-dark btn-sm mx-1"
+            >Update</a
+          >
+          <a
+            href="{{ url_for('delete', sno=task.sno) }}"
+            class="btn btn-danger btn-sm mx-1"
+            >Delete</a
+          >
+        </td>
+      </tr>
+
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</div>
+
+{% endblock body %}

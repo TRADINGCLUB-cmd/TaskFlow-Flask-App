@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %} Update Task{% endblock title %} 
+{% block body %}
+
+    <div class="container my-4">
+        <h2>Update Task</h2>
+        <form action="{{ url_for('update', sno=task.sno) }}" method="POST">
+            <div class="mb-3">
+              <label for="title" class="form-label">Task Title</label>
+              <input type="text" class="form-control" name="title" id="title" value="{{task.title}}" aria-describedby="emailHelp"> 
+            </div>
+            <div class="mb-3">
+              <label for="desc" class="form-label">Task Description</label>
+              <input type="text" class="form-control" value="{{task.desc}}" name="desc" id="desc">
+            </div>
+            
+            <button type="submit" class="btn btn-dark">Update Task</button>
+          </form>
+    </div>
+    
+{% endblock body %}
